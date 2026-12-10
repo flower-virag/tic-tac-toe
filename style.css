@@ -23,3 +23,15 @@ main{
     border: 1px solid rgb(255, 255, 255);
     padding: 20px;
 }
+
+button{
+    margin: 20px;
+    padding: 10px;
+    border: none;
+    background-color: white;
+}
+
+
+.mezo:hover{
+    background: rgb(172, 171, 171);
+}
