@@ -10,14 +10,17 @@ for (let index = 0; index < mezoElemek.length; index++) {
 }
  
 function kattintas(event) {
-    if(event.target.textContent == ""){
+    if (event.target.textContent == "") {
         if (lepesekSzama % 2 == 0) {
             event.target.textContent = "X"
+            event.target.classList.add("x")
             aktualisJatekos = "O"
         } else {
             event.target.textContent = "O"
+            event.target.classList.add("o")
             aktualisJatekos = "X"
         }
+
         lepesekSzama++
         szoveg.textContent = "Az " + aktualisJatekos + " játékos következik!"
     }
@@ -28,9 +31,10 @@ ujJatek.addEventListener("click", ujJatekKezdese)
 function ujJatekKezdese() {
     for (let index = 0; index < mezoElemek.length; index++) {
         mezoElemek[index].textContent = ""
+        mezoElemek[index].classList.remove("x", "o")
     }
- 
+
     aktualisJatekos = "X"
     lepesekSzama = 0
-    szoveg.textContent = "Az " + aktualisJatekos + " játékos következik!"
+    szoveg.textContent = "Az X játékos következik!"
 }
