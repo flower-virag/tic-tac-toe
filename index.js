@@ -1,22 +1,36 @@
 const mezoElemek = document.getElementsByClassName("mezo")
 const szoveg = document.querySelector("header p")
 const ujJatek = document.querySelector("button")
-
+ 
 let aktualisJatekos = "X"
 let lepesekSzama = 0
-
-for (let index = 0; index < 9; index++) {
+ 
+for (let index = 0; index < mezoElemek.length; index++) {
     mezoElemek[index].addEventListener("click", kattintas)
 }
-
+ 
 function kattintas(event) {
     if(event.target.textContent == ""){
         if (lepesekSzama % 2 == 0) {
             event.target.textContent = "X"
+            aktualisJatekos = "O"
         } else {
             event.target.textContent = "O"
+            aktualisJatekos = "X"
         }
         lepesekSzama++
+        szoveg.textContent = "Az " + aktualisJatekos + " játékos következik!"
     }
 }
-
+ 
+ujJatek.addEventListener("click", ujJatekKezdese)
+ 
+function ujJatekKezdese() {
+    for (let index = 0; index < mezoElemek.length; index++) {
+        mezoElemek[index].textContent = ""
+    }
+ 
+    aktualisJatekos = "X"
+    lepesekSzama = 0
+    szoveg.textContent = "Az " + aktualisJatekos + " játékos következik!"
+}
